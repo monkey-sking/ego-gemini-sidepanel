@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini 伴随面板</title>
+  <link rel="preconnect" href="https://gemini.google.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://ogs.google.com" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="tab-context-group">
+      <div id="tab-pill-wrap" class="tab-pill-wrap active">
+        <button
+          id="btn-tab-pill"
+          class="tab-pill-main"
+          type="button"
+          title="开启后，发送消息时自动把当前网页/PDF/视频附入 Gemini；点击可暂停关联"
+        >
+          <span id="tab-dot" class="tab-dot" aria-hidden="true"></span>
+          <img id="tab-favicon" class="tab-favicon" alt="" hidden />
+          <span id="tab-kind-badge" class="tab-kind-badge" hidden></span>
+          <span id="tab-title" class="tab-title">正在读取当前页...</span>
+        </button>
+        <button
+          id="btn-tabs-menu"
+          class="tab-pill-caret"
+          type="button"
+          title="快捷操作与多标签页对比"
+          aria-label="展开快捷操作与多标签页选择"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4.5 6 7.5 9 4.5" />
+          </svg>
+        </button>
+      </div>
+
+      <button
+        id="btn-screenshot"
+        class="icon-btn"
+        type="button"
+        title="框选网页截图发给 Gemini（Alt+S，按住 Shift 直接截整屏）"
+        aria-label="框选网页截图"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 5.2A1.7 1.7 0 0 1 4.2 3.5h1.2l.9-1.2h3.4l.9 1.2h1.2a1.7 1.7 0 0 1 1.7 1.7v6.3a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V5.2Z" />
+          <circle cx="8" cy="8.3" r="2.3" />
+        </svg>
+      </button>
+
+      <button
+        id="btn-agent-mode"
+        class="icon-btn"
+        type="button"
+        title="开启/关闭网页操作模式（让 Gemini 点击、填表、滚动当前网页）"
+        aria-label="网页操作模式"
+        aria-pressed="false"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.2 2.6 12.6 7.4 8.7 8.8 7.3 12.7 3.2 2.6Z" />
+          <path d="M9.6 9.8 12.8 13" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="right-controls">
+      <button
+        id="btn-pin-top"
+        class="icon-btn active"
+        type="button"
+        title="已开启：切换标签页时保持面板可见（点击关闭）"
+        aria-label="切换标签页时保持面板可见"
+        aria-pressed="true"
+      >
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.5 2.5h5l-.6 3.6 2.1 2.1v1.3H4V8.2l2.1-2.1-.6-3.6Z" />
+          <path d="M8 9.5V14" />
+        </svg>
+      </button>
+      <button
+        id="btn-redock"
+        class="icon-btn"
+        type="button"
+        title="与主窗口右侧并排贴边对齐"
+        aria-label="与主窗口右侧并排贴边对齐"
+      >
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.8" />
+          <line x1="10" y1="2.5" x2="10" y2="13.5" />
+        </svg>
+      </button>
+      <button id="btn-new-chat" class="icon-btn" type="button" title="新建对话" aria-label="新建对话">＋</button>
+
+      <div class="account-switch" role="tablist" aria-label="切换 Gemini 账号">
+        <button id="btn-acc-1" class="acc-btn active" data-account="1" role="tab" aria-selected="true" title="Ultra 账号">
+          <span class="acc-avatar" data-avatar="1">U</span>
+          <span class="acc-tier" data-tier="1">Ultra</span>
+        </button>
+        <button id="btn-acc-0" class="acc-btn" data-account="0" role="tab" aria-selected="false" title="Pro 账号">
+          <span class="acc-avatar" data-avatar="0">P</span>
+          <span class="acc-tier" data-tier="0">Pro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="context-popover" class="context-popover" hidden>
+    <div class="popover-quick-row">
+      <button id="btn-quick-summarize" class="quick-chip primary" type="button">总结当前页</button>
+      <button id="btn-quick-attach" class="quick-chip" type="button">仅附为文件</button>
+      <button id="btn-quick-fullshot" class="quick-chip" type="button">截整屏</button>
+    </div>
+
+    <div class="popover-memory-row">
+      <label class="memory-toggle" title="开启后，切换标签页会自动切回该标签页对应的历史对话">
+        <input id="chk-per-tab-chat" type="checkbox" />
+        <span>按标签页隔离对话</span>
+      </label>
+      <button id="btn-resume-tab-chat" class="resume-chat-btn" type="button" hidden>
+        回到本页上次对话 ↗
+      </button>
+    </div>
+
+    <div class="popover-section-header">
+      <span>勾选多个标签页一起附入</span>
+      <span id="multi-count-label" class="muted-count">0 已选</span>
+    </div>
+
+    <div id="tabs-list" class="tabs-list"></div>
+
+    <div class="popover-footer">
+      <button id="btn-multi-attach" class="footer-btn" type="button" disabled>附入所选</button>
+      <button id="btn-multi-compare" class="footer-btn primary" type="button" disabled>对比所选</button>
+    </div>
+  </div>
+
+  <div id="agent-bar" class="agent-bar" hidden>
+    <div class="agent-bar-head">
+      <span class="agent-head-left">
+        <span id="agent-dot" class="agent-dot" aria-hidden="true"></span>
+        <span id="agent-status-text" class="agent-status-text">网页操作已开启 · 发送任务即可操控当前页</span>
+      </span>
+      <span class="agent-head-right">
+        <label class="agent-auto-toggle" title="自动连续执行安全动作（支付、提交、删除、密码等高风险操作仍会强制暂停确认）">
+          <input id="chk-agent-autorun" type="checkbox" />
+          <span>安全连跑</span>
+        </label>
+        <button id="btn-agent-close" class="agent-close-btn" type="button" title="退出网页操作模式" aria-label="退出网页操作模式">×</button>
+      </span>
+    </div>
+    <div id="agent-action-row" class="agent-action-row" hidden>
+      <div class="agent-action-info">
+        <span id="agent-action-badge" class="agent-action-badge">下一步</span>
+        <span id="agent-action-desc" class="agent-action-desc"></span>
+      </div>
+      <div class="agent-action-btns">
+        <button id="btn-agent-run" class="agent-btn primary" type="button">执行</button>
+        <button id="btn-agent-skip" class="agent-btn" type="button">跳过</button>
+        <button id="btn-agent-stop" class="agent-btn" type="button">停止</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <main id="frame-host" class="frame-host">
+    <div id="frame-loader" class="frame-loader" role="status" aria-live="polite">
+      <span class="frame-loader-spinner" aria-hidden="true"></span>
+      <span class="frame-loader-text">正在连接 Gemini...</span>
+    </div>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

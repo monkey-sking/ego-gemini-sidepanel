@@ -1,0 +1,17 @@
+# Local Chrome / Chromium extension metadata
+_metadata/
+
+# macOS / OS files
+.DS_Store
+Thumbs.db
+
+# Packaging & keys
+*.crx
+*.pem
+*.zip
+
+# Logs & temp
+*.log
+.env
+.env.*
+node_modules/
