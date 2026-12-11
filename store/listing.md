@@ -80,7 +80,7 @@ Provide a docked side panel that sends the user's current page context (text, sc
 - Certify: data is not sold, not transferred, not used for advertising, not used for creditworthiness.
 
 ## Privacy policy URL
-Host `store/privacy-policy.html` (e.g. GitHub Pages: `https://monkey-sking.github.io/ego-gemini-sidepanel/privacy.html`) and paste the URL into the listing.
+Live at `https://monkey-sking.github.io/ego-gemini-sidepanel/store/privacy-policy.html` (GitHub Pages, HTTP 200 verified 2026-12-11). Paste this URL into the listing.
 
 ## Required store assets checklist
 - [ ] At least 1 screenshot 1280×800 (or 640×400) — panel on a normal page; screenshot Q&A in action.
