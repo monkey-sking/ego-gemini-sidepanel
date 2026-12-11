@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gemini Side Panel",
   "version": "3.3.0",
-  "description": "Docked right-side Gemini companion panel with auto-split window tiling, auto page/PDF/video context, multi-region screenshot, multi-tab synthesis, per-tab chat memory, Web Agent Mode, and visual Pro/Ultra switching.",
+  "description": "Docked Gemini panel: auto page/PDF/video context, screenshot Q&A, multi-tab synthesis, per-tab chat memory and Web Agent Mode.",
   "permissions": [
     "activeTab",
     "tabs",
